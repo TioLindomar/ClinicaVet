@@ -1,0 +1,62 @@
+@host = http://localhost:5168
+
+### Criar tutor
+POST {{host}}/api/tutores
+Content-Type: application/json
+
+{
+  "nome": "Maria Souza",
+  "telefone": "(34) 99876-5432",
+  "email": "maria@email.com"
+}
+
+### Listar tutores
+GET {{host}}/api/tutores
+
+### Listar animais
+GET {{host}}/api/animais
+
+### Buscar animal por id
+GET {{host}}/api/animais/1
+
+### Criar animal
+POST {{host}}/api/animais
+Content-Type: application/json
+
+{
+  "nome": "Thor",
+  "especie": "Cachorro",
+  "dataNascimento": "2021-05-10",
+  "peso": 12.5,
+  "tutorId": 1
+}
+
+### Atualizar animal
+PUT {{host}}/api/animais/1
+Content-Type: application/json
+
+{
+  "nome": "Thor",
+  "especie": "Cachorro",
+  "dataNascimento": "2021-05-10",
+  "peso": 13.2,
+  "tutorId": 1
+}
+
+### Testar regra: data no futuro (tem que dar 400)
+POST {{host}}/api/animais
+Content-Type: application/json
+
+{
+  "nome": "Teste",
+  "especie": "Gato",
+  "dataNascimento": "2099-01-01",
+  "peso": 3,
+  "tutorId": 1
+}
+
+### Testar regra: excluir tutor com animal (tem que dar 400)
+DELETE {{host}}/api/tutores/1
+
+### Excluir animal
+DELETE {{host}}/api/animais/1

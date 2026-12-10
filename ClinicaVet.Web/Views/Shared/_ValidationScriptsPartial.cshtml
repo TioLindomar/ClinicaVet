@@ -1,0 +1,8 @@
+﻿<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script>
+    // o jquery validate não aceita vírgula no número por padrão (peso 4,5 dava erro)
+    $.validator.methods.number = function (value, element) {
+        return this.optional(element) || /^-?\d+(?:[.,]\d+)?$/.test(value);
+    };
+</script>

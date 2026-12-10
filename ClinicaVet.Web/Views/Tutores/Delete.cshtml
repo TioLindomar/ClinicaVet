@@ -1,0 +1,29 @@
+@model Tutor
+
+@{
+    ViewData["Title"] = "Excluir tutor";
+}
+
+<h2>Excluir tutor</h2>
+<p>Tem certeza que deseja excluir este tutor?</p>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nome)</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Telefone)</dt>
+    <dd class="col-sm-9">@Model.Telefone</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DataCadastro)</dt>
+    <dd class="col-sm-9">@Model.DataCadastro.ToLocalTime().ToString("dd/MM/yyyy HH:mm")</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

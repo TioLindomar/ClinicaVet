@@ -1,0 +1,32 @@
+@model Animal
+
+@{
+    ViewData["Title"] = "Excluir animal";
+}
+
+<h2>Excluir animal</h2>
+<p>Tem certeza que deseja excluir este animal?</p>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nome)</dt>
+    <dd class="col-sm-9">@Model.Nome</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Especie)</dt>
+    <dd class="col-sm-9">@Model.Especie</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.DataNascimento)</dt>
+    <dd class="col-sm-9">@Model.DataNascimento.ToString("dd/MM/yyyy")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Peso)</dt>
+    <dd class="col-sm-9">@Model.Peso.ToString("N2")</dd>
+
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Tutor)</dt>
+    <dd class="col-sm-9">@Model.Tutor?.Nome</dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
